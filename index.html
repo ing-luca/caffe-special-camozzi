@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffè Special - Scuola Media Camozzi</title>
+    <style>
+        :root {
+            --primary: #8B6F47;
+            --primary-light: #D4A574;
+            --accent: #F5E6D3;
+            --dark: #2D2D2D;
+            --success: #7CB342;
+            --error: #D32F2F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .time-display {
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-header img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card-header h2 {
+            color: white;
+            font-size: 1.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238B6F47' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .coffee-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .coffee-option {
+            position: relative;
+        }
+
+        .coffee-option input[type="radio"] {
+            display: none;
+        }
+
+        .coffee-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            background: #F9F9F9;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 0;
+            font-size: 0.95em;
+        }
+
+        .coffee-option input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 111, 71, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 111, 71, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .bookings-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .bookings-header {
+            background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+            padding: 20px;
+            color: white;
+        }
+
+        .bookings-header h3 {
+            font-size: 1.5em;
+            margin: 0;
+        }
+
+        .bookings-content {
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .booking-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #E0E0E0;
+            gap: 15px;
+            transition: background 0.3s;
+        }
+
+        .booking-item:last-child {
+            border-bottom: none;
+        }
+
+        .booking-item:hover {
+            background: #F5F5F5;
+        }
+
+        .booking-label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        .booking-value {
+            color: var(--dark);
+            font-size: 1em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .coffee-emoji {
+            display: inline-block;
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-message.success {
+            background: #C8E6C9;
+            color: #1B5E20;
+            display: block;
+        }
+
+        .status-message.error {
+            background: #FFCDD2;
+            color: #B71C1C;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .coffee-options {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-item {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-label {
+                margin-top: 10px;
+                margin-bottom: 5px;
+            }
+
+            .bookings-content {
+                max-height: 100%;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ Caffè Special</h1>
+            <p>Scuola Media Camozzi</p>
+        </header>
+
+        <div class="time-display" id="timeDisplay"></div>
+
+        <div class="main-card">
+            <div class="card-header">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1763283279/search_images/af8369124ba52953f9b21152ba88ae31cdb75f2d.jpg" alt="Caffè">
+                <h2>Prenota il tuo Caffè</h2>
+            </div>
+            <div class="card-body">
+                <div class="status-message" id="statusMessage"></div>
+
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome Docente *</label>
+                            <input type="text" id="name" name="name" required placeholder="Es: Prof. Rossi">
+                        </div>
+                        <div class="form-group">
+                            <label for="class">Classe *</label>
+                            <input type="text" id="class" name="class" required placeholder="Es: 2A">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo di Caffè *</label>
+                        <div class="coffee-options">
+                            <div class="coffee-option">
+                                <input type="radio" id="espresso" name="coffee" value="Espresso" required>
+                                <label for="espresso"><span class="coffee-emoji">☕</span>Espresso</label>
+                            </div>
+                            <div class="coffee-option">
+                                <input type="radio" id="macchiato" name="coffee" value="Macchiato">
+                                <label for="macchiato"><span class="coffee-emoji">🥛</span>Macchiato</label>
+                            </div>
+                            <div class="coffee-option">
+                                <input type="radio" id="cappuccino" name="coffee" value="Cappuccino">
+                                <label for="cappuccino"><span class="coffee-emoji">🍶</span>Cappuccino</label>
+                            </div>
+                            <div class="coffee-option">
+                                <input type="radio" id="ristretto" name="coffee" value="Ristretto">
+                                <label for="ristretto"><span class="coffee-emoji">💪</span>Ristretto</label>
+                            </div>
+                            <div class="coffee-option">
+                                <input type="radio" id="lungo" name="coffee" value="Lungo">
+                                <label for="lungo"><span class="coffee-emoji">💧</span>Lungo</label>
+                            </div>
+                            <div class="coffee-option">
+                                <input type="radio" id="decaf" name="coffee" value="Decaffeinato">
+                                <label for="decaf"><span class="coffee-emoji">😴</span>Decaffeinato</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Note Speciali</label>
+                        <textarea id="notes" name="notes" placeholder="Es: Senza zucchero, con latte di mandorla..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Prenota il tuo Caffè</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bookings-section">
+            <div class="bookings-header">
+                <h3>📋 Prenotazioni di Oggi</h3>
+            </div>
+            <div class="bookings-content" id="bookingsList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">☕</div>
+                    <p>Nessuna prenotazione ancora...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ════════════════════════════════════════════════════════════
+        // FIREBASE CONFIGURATION - REST API (No SDK needed)
+        // ════════════════════════════════════════════════════════════
+        const FIREBASE_DB_URL = "https://caffe-special-camozzi-5f0a8-default-rtdb.europe-west1.firebasedatabase.app";
+
+        // ════════════════════════════════════════════════════════════
+        // UTILITY FUNCTIONS
+        // ════════════════════════════════════════════════════════════
+
+        function getTodayKey() {
+            const today = new Date();
+            return today.toISOString().split('T')[0]; // YYYY-MM-DD
+        }
+
+        function updateTimeDisplay() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const dayName = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'][now.getDay()];
+            const dayNum = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            
+            document.getElementById('timeDisplay').textContent = 
+                `${dayName} ${dayNum}/${month} • ${hours}:${minutes}:${seconds}`;
+        }
+
+        function showStatus(message, type) {
+            const elem = document.getElementById('statusMessage');
+            elem.textContent = message;
+            elem.className = `status-message ${type}`;
+            setTimeout(() => {
+                elem.className = 'status-message';
+            }, 4000);
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${hours}:${minutes}`;
+        }
+
+        // ════════════════════════════════════════════════════════════
+        // LOAD BOOKINGS
+        // ════════════════════════════════════════════════════════════
+
+        function loadBookings() {
+            const todayKey = getTodayKey();
+            const bookingsRef = `${FIREBASE_DB_URL}/bookings/${todayKey}.json`;
+
+            fetch(bookingsRef)
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('bookingsList');
+
+                    if (!data || Object.keys(data).length === 0) {
+                        container.innerHTML = `
+                            <div class="empty-state">
+                                <div class="empty-state-icon">☕</div>
+                                <p>Nessuna prenotazione ancora...</p>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    let html = '';
+                    const bookings = Object.entries(data)
+                        .map(([_, booking]) => booking)
+                        .sort((a, b) => b.timestamp - a.timestamp);
+
+                    bookings.forEach(booking => {
+                        const time = formatTime(booking.timestamp);
+                        html += `
+                            <div class="booking-item">
+                                <div>
+                                    <div class="booking-label">Docente</div>
+                                    <div class="booking-value">${escapeHtml(booking.name)}</div>
+                                </div>
+                                <div>
+                                    <div class="booking-label">Classe</div>
+                                    <div class="booking-value">${escapeHtml(booking.class)}</div>
+                                </div>
+                                <div>
+                                    <div class="booking-label">Caffè</div>
+                                    <div class="booking-value">${escapeHtml(booking.coffee)}</div>
+                                </div>
+                                <div>
+                                    <div class="booking-label">Ora</div>
+                                    <div class="booking-value">${time}</div>
+                                </div>
+                                ${booking.notes ? `
+                                    <div style="grid-column: 1/-1;">
+                                        <div class="booking-label">Note</div>
+                                        <div class="booking-value">${escapeHtml(booking.notes)}</div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    });
+
+                    container.innerHTML = html;
+                })
+                .catch(err => console.error('Errore caricamento prenotazioni:', err));
+
+            // Ricarica ogni 5 secondi per sincronizzazione real-time
+            setInterval(() => {
+                fetch(bookingsRef)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data && Object.keys(data).length > 0) {
+                            const container = document.getElementById('bookingsList');
+                            let html = '';
+                            const bookings = Object.entries(data)
+                                .map(([_, booking]) => booking)
+                                .sort((a, b) => b.timestamp - a.timestamp);
+
+                            bookings.forEach(booking => {
+                                const time = formatTime(booking.timestamp);
+                                html += `
+                                    <div class="booking-item">
+                                        <div>
+                                            <div class="booking-label">Docente</div>
+                                            <div class="booking-value">${escapeHtml(booking.name)}</div>
+                                        </div>
+                                        <div>
+                                            <div class="booking-label">Classe</div>
+                                            <div class="booking-value">${escapeHtml(booking.class)}</div>
+                                        </div>
+                                        <div>
+                                            <div class="booking-label">Caffè</div>
+                                            <div class="booking-value">${escapeHtml(booking.coffee)}</div>
+                                        </div>
+                                        <div>
+                                            <div class="booking-label">Ora</div>
+                                            <div class="booking-value">${time}</div>
+                                        </div>
+                                        ${booking.notes ? `
+                                            <div style="grid-column: 1/-1;">
+                                                <div class="booking-label">Note</div>
+                                                <div class="booking-value">${escapeHtml(booking.notes)}</div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            });
+
+                            container.innerHTML = html;
+                        }
+                    });
+            }, 5000);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // ════════════════════════════════════════════════════════════
+        // FORM SUBMISSION
+        // ════════════════════════════════════════════════════════════
+
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Prenotazione in corso...';
+
+            try {
+                const name = document.getElementById('name').value.trim();
+                const classRoom = document.getElementById('class').value.trim();
+                const coffee = document.querySelector('input[name="coffee"]:checked').value;
+                const notes = document.getElementById('notes').value.trim();
+                const todayKey = getTodayKey();
+
+                const booking = {
+                    name,
+                    class: classRoom,
+                    coffee,
+                    notes,
+                    timestamp: Date.now()
+                };
+
+                const bookingId = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                const url = `${FIREBASE_DB_URL}/bookings/${todayKey}/${bookingId}.json`;
+
+                const response = await fetch(url, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(booking)
+                });
+
+                if (!response.ok) throw new Error('Errore nella sincronizzazione');
+
+                showStatus(`✓ Caffè prenotato! Buona pausa ${name}!`, 'success');
+
+                // Reset form
+                document.getElementById('bookingForm').reset();
+                document.querySelector('input[name="coffee"]').focus();
+
+                // Ricarica prenotazioni
+                setTimeout(loadBookings, 500);
+
+            } catch (error) {
+                console.error('Errore:', error);
+                showStatus('❌ Errore nella prenotazione. Riprova.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Prenota il tuo Caffè';
+            }
+        });
+
+        // ════════════════════════════════════════════════════════════
+        // RESET AT MIDNIGHT
+        // ════════════════════════════════════════════════════════════
+
+        function scheduleReset() {
+            function resetAtMidnight() {
+                const now = new Date();
+                const tomorrow = new Date(now);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(0, 0, 0, 0);
+
+                const timeUntilMidnight = tomorrow.getTime() - now.getTime();
+                
+                setTimeout(() => {
+                    location.reload(); // Ricarica la pagina
+                    resetAtMidnight(); // Ricollega il timer
+                }, timeUntilMidnight);
+            }
+
+            resetAtMidnight();
+        }
+
+        // ════════════════════════════════════════════════════════════
+        // INITIALIZATION
+        // ════════════════════════════════════════════════════════════
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTimeDisplay();
+            setInterval(updateTimeDisplay, 1000);
+            loadBookings();
+            scheduleReset();
+        });
+    </script>
+</body>
+</html>
