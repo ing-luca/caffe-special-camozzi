@@ -342,7 +342,7 @@
 <body>
     <div class="container">
         <header>
-            <h1>☕ Caffè Special</h1>
+            <h1>☕ Caffetteria Special</h1>
             <p>Scuola Media Camozzi</p>
         </header>
 
@@ -396,6 +396,11 @@
                                 <label for="decaf"><span class="coffee-emoji">😴</span>Decaffeinato</label>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="delivery-time">Orario di Consegna *</label>
+                        <input type="time" id="delivery-time" name="delivery-time" required>
                     </div>
 
                     <div class="form-group">
@@ -510,8 +515,12 @@
                                     <div class="booking-value">${escapeHtml(booking.coffee)}</div>
                                 </div>
                                 <div>
-                                    <div class="booking-label">Ora</div>
+                                    <div class="booking-label">Ora Prenotazione</div>
                                     <div class="booking-value">${time}</div>
+                                </div>
+                                <div>
+                                    <div class="booking-label">Consegna Prevista</div>
+                                    <div class="booking-value">${escapeHtml(booking.delivery_time)}</div>
                                 </div>
                                 ${booking.notes ? `
                                     <div style="grid-column: 1/-1;">
@@ -554,17 +563,20 @@
                                         <div>
                                             <div class="booking-label">Caffè</div>
                                             <div class="booking-value">${escapeHtml(booking.coffee)}</div>
-                                        </div>
-                                        <div>
-                                            <div class="booking-label">Ora</div>
-                                            <div class="booking-value">${time}</div>
-                                        </div>
-                                        ${booking.notes ? `
-                                            <div style="grid-column: 1/-1;">
-                                                <div class="booking-label">Note</div>
-                                                <div class="booking-value">${escapeHtml(booking.notes)}</div>
-                                            </div>
-                                        ` : ''}
+                                        </div>                                <div>
+                                    <div class="booking-label">Ora Prenotazione</div>
+                                    <div class="booking-value">${time}</div>
+                                </div>
+                                <div>
+                                    <div class="booking-label">Consegna Prevista</div>
+                                    <div class="booking-value">${escapeHtml(booking.delivery_time)}</div>
+                                </div>
+                                ${booking.notes ? `
+                                    <div style="grid-column: 1/-1;">
+                                        <div class="booking-label">Note</div>
+                                        <div class="booking-value">${escapeHtml(booking.notes)}</div>
+                                    </div>
+                                ` : ''}
                                     </div>
                                 `;
                             });
@@ -603,6 +615,7 @@
                 const classRoom = document.getElementById('class').value.trim();
                 const coffee = document.querySelector('input[name="coffee"]:checked').value;
                 const notes = document.getElementById('notes').value.trim();
+                const deliveryTime = document.getElementById('delivery-time').value;
                 const todayKey = getTodayKey();
 
                 const booking = {
@@ -610,6 +623,7 @@
                     class: classRoom,
                     coffee,
                     notes,
+                    delivery_time: deliveryTime,
                     timestamp: Date.now()
                 };
 
